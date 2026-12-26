@@ -42,6 +42,7 @@ object JwtManager {
     }
 
     // Izdvajamo username prijavljenog korisnika iz sacuvanog JWT-a
+    // Get metode samo citaju payload; potpis proverava isTokenValid
     fun getUsernameFromToken(token: String): String? {
         val payload = token.split(".").getOrNull(1) ?: return null
         return extractString(payload, "username")
