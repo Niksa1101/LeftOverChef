@@ -28,7 +28,7 @@ object AuthManager {
             ).also { cachedPrefs = it }
         }
 
-    //Cuvа JWT token nakon uspesne prijave ili registracije korisnika
+    // Cuva JWT token nakon uspesne prijave ili registracije korisnika
 
     fun saveToken(context: Context, token: String) {
         getPrefs(context).edit().putString(KEY_TOKEN, token).commit()
