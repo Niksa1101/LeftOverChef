@@ -19,6 +19,7 @@ interface CalorieLogDao {
     @Query("SELECT * FROM calorie_log WHERE userId = :userId AND dateMillis >= :startOfDay AND dateMillis < :endOfDay ORDER BY dateMillis DESC")
     fun getEntriesForDay(startOfDay: Long, endOfDay: Long, userId: Int): LiveData<List<CalorieLogEntry>>
 
+    // Calories times servings summed over the range, 0 when there are no entries
     @Query("SELECT COALESCE(SUM(calories * servingsEaten), 0) FROM calorie_log WHERE userId = :userId AND dateMillis >= :startOfDay AND dateMillis < :endOfDay")
     suspend fun getTodayCaloriesLogged(startOfDay: Long, endOfDay: Long, userId: Int): Double
 }
