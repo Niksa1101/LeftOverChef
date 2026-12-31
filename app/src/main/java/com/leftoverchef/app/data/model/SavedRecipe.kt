@@ -2,6 +2,7 @@ package com.leftoverchef.app.data.model
 
 import androidx.room.Entity
 
+// Keyed by recipe and user, so each account can save the same recipe
 @Entity(tableName = "saved_recipes", primaryKeys = ["id", "userId"])
 data class SavedRecipe(
     val id: Int,
