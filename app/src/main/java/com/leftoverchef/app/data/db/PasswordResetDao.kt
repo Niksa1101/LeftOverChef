@@ -9,6 +9,7 @@ interface PasswordResetDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCode(code: PasswordResetCode)
 
+    // Only the most recently inserted code for the user
     @Query("SELECT * FROM password_reset_codes WHERE user_id = :userId ORDER BY id DESC LIMIT 1")
     suspend fun getLatestCode(userId: Int): PasswordResetCode?
 
