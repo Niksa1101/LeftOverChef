@@ -16,6 +16,7 @@ interface CalorieLogDao {
     @Query("SELECT * FROM calorie_log WHERE userId = :userId ORDER BY dateMillis DESC")
     fun getAllEntries(userId: Int): LiveData<List<CalorieLogEntry>>
 
+    // Newest first; startOfDay is inclusive and endOfDay is exclusive
     @Query("SELECT * FROM calorie_log WHERE userId = :userId AND dateMillis >= :startOfDay AND dateMillis < :endOfDay ORDER BY dateMillis DESC")
     fun getEntriesForDay(startOfDay: Long, endOfDay: Long, userId: Int): LiveData<List<CalorieLogEntry>>
 
