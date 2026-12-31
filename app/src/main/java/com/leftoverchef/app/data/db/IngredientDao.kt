@@ -10,6 +10,7 @@ interface IngredientDao {
     @Query("SELECT * FROM ingredients WHERE userId = :userId ORDER BY name ASC")
     fun getAllIngredients(userId: Int): LiveData<List<Ingredient>>
 
+    // Matches the text anywhere in the name, within one user's pantry
     @Query("SELECT * FROM ingredients WHERE userId = :userId AND name LIKE '%' || :query || '%'")
     fun searchIngredients(query: String, userId: Int): LiveData<List<Ingredient>>
 
